@@ -1,2 +1,2 @@
 @tailwind base; @tailwind components; @tailwind utilities;
-body { color: white; background: rgb(15, 23, 42); }
+body { color: white; background: rgb(15, 23, 42); font-family: sans-serif; }

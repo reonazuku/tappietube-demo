@@ -1,9 +1,11 @@
 'use client';
 import { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
+
 export default function ParentalGate() {
   const [isPressing, setIsPressing] = useState(false);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
+
   const handleStart = () => {
     setIsPressing(true);
     timerRef.current = setTimeout(() => { alert("保護者設定を開きます"); }, 3000);
@@ -12,6 +14,7 @@ export default function ParentalGate() {
     setIsPressing(false);
     if (timerRef.current) clearTimeout(timerRef.current);
   };
+
   return (
     <div className="flex flex-col items-center">
       <motion.button
@@ -22,10 +25,15 @@ export default function ParentalGate() {
       >
         ⚙️
         {isPressing && (
-          <motion.div className="absolute inset-0 bg-blue-500/40" initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ duration: 3, ease: "linear" }} style={{ originY: 1 }} />
+          <motion.div 
+            className="absolute inset-0 bg-blue-500/40" 
+            initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} 
+            transition={{ duration: 3, ease: "linear" }} 
+            style={{ originY: 1 }} 
+          />
         )}
       </motion.button>
-      <span className="text-[10px] text-slate-400 mt-1">Parent Gate</span>
+      <span className="text-[10px] text-slate-400 mt-1 uppercase">Parent Gate</span>
     </div>
   );
 }
